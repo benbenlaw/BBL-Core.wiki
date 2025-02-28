@@ -1,0 +1,1 @@
+You know that annoying line that you get on skyblock modpacks when you go below a certain height this removes that by moving the HorizonHeight to -100
