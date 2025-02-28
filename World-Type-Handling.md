@@ -31,3 +31,70 @@ Example - This recipe will be only loaded in Skyblock world types.
     }
   }
 ```
+
+It also has loot conditions
+```js
+      "condition": "bblcore:world_type_condition",
+      "world_type": "minecraft:flat"
+```
+
+The example below changes grass blocks to drop obsidian when broken in a flat world
+```js
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "condition": "minecraft:match_tool",
+                  "predicate": {
+                    "predicates": {
+                      "minecraft:enchantments": [
+                        {
+                          "enchantments": "minecraft:silk_touch",
+                          "levels": {
+                            "min": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "name": "minecraft:grass_block"
+            },
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "condition": "minecraft:survives_explosion"
+                }
+              ],
+              "name": "minecraft:dirt"
+            },
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                    "condition": "bblcore:world_type_condition",
+                    "world_type": "minecraft:flat"
+                }
+              ],
+              "name": "minecraft:obsidian"
+            },
+          ]
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "minecraft:blocks/grass_block"
+}
+```
