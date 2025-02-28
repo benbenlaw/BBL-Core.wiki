@@ -1,0 +1,1 @@
+BBL Core changes the nether portal frame block from being hard coded to Obsidian to use the "bblcore:nether_portal_frame" tag. This allows for any block or blocks to be used as portal frames
